@@ -348,6 +348,18 @@ variable "blob_driver_enabled" {
   default     = false
 }
 
+variable "key_vault_secrets_provider" {
+  description = "Should the secret store CSI driver on the AKS cluster be enabled? and the interval to poll for secret rotation. This attribute is only set when secret_rotation_enabled is true. Defaults to 2m"
+
+  type = object({
+    secret_rotation_enabled  = optional(bool, false)
+    secret_rotation_interval = optional(string, "2m")
+  })
+
+  default = null
+}
+
+
 ######################################
 ### OS Profile / Login Credentials ###
 ######################################

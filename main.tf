@@ -270,6 +270,11 @@ resource "azurerm_kubernetes_cluster" "this" {
   oidc_issuer_enabled       = var.oidc_issuer.enabled
   workload_identity_enabled = var.oidc_issuer.workload_identity_enabled
 
+  key_vault_secrets_provider {
+    secret_rotation_enabled  = var.key_vault_secrets_provider.secret_rotation_enabled
+    secret_rotation_interval = var.key_vault_secrets_provider.secret_rotation_interval
+  }
+
   storage_profile {
     blob_driver_enabled = var.blob_driver_enabled
   }
